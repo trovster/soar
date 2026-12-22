@@ -67,7 +67,8 @@ export class Game {
     const { signal } = this.controller
     const button = (id: string, act: () => void) => document.getElementById(id)!.addEventListener('click', act, { signal })
     button('start', () => this.play()); button('pause', () => this.pause()); button('mute', () => this.mute()); button('photo', () => this.photo())
-    this.input = new Input(root.querySelector<HTMLElement>('#sky')!, { press: () => this.play(), pause: () => this.pause(), mute: () => this.mute(), photo: () => this.photo() })
+    button('tilt', () => void this.input.toggleTilt())
+    this.input = new Input(root.querySelector<HTMLElement>('#sky')!, { press: () => this.play(), pause: () => this.pause(), mute: () => this.mute(), photo: () => this.photo(), tilt: on => this.showTilt(on) })
     for (const type of ['pointermove', 'pointerdown', 'keydown'] as const) addEventListener(type, () => { this.quiet = 0 }, { signal, passive: true })
     // Losing focus is fine, so it can play on a second screen. Hiding the tab stops the picture by itself, and this stops the sound.
     document.addEventListener('visibilitychange', () => {
@@ -89,6 +90,7 @@ export class Game {
     if (this.state === 'flying') return
     this.show('flying')
     this.quiet = 0
+    this.input.level()
     ;(document.activeElement as HTMLElement | null)?.blur()
     try { this.sound ??= new Sound(this.muted); this.sound.setActive(true) } catch { /* Sound is optional. */ }
     this.stayAwake()
@@ -97,6 +99,7 @@ export class Game {
     if (this.state === 'paused') return this.play()
     if (this.state !== 'flying') return
     this.show('paused')
+    this.root.classList.remove('quiet')
     this.root.classList.add('again') // From here on the title is the pause screen, even while it fades away.
     this.input.clear()
     this.sound?.setActive(false)
@@ -110,6 +113,10 @@ export class Game {
   private showMuted() {
     const b = document.getElementById('mute')!
     b.setAttribute('aria-pressed', String(this.muted))
+  }
+  private showTilt(on: boolean) {
+    document.getElementById('tilt')!.setAttribute('aria-pressed', String(on))
+    this.root.classList.toggle('tilt', on)
   }
   /** Saves the view. The lettering and buttons aren't on the canvas, so they stay out of the picture. */
   private photo() {

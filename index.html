@@ -73,22 +73,27 @@
         </h1>
         <p class="tagline">Let the wind decide.</p>
         <button id="start" type="button"><span id="prompt" class="fly">Press anywhere to fly</span><span class="resume">Press anywhere to carry on</span></button>
-        <p class="hint touch">Drag to steer. Let go, and the wind takes over.</p>
+        <p class="hint touch"><span class="dragging">Drag to steer. Let go, and the wind takes over.</span><span class="tilting">Tilt to steer. Level off, and the wind takes over.</span></p>
         <p class="hint mouse">Steer with the arrow keys or by dragging. Let go, and the wind takes over.</p>
         <dl class="controls">
-          <div><dt>Steer</dt><dd><span class="mouse"><kbd>←</kbd> <kbd>→</kbd> or drag</span><span class="touch">Drag left or right</span></dd></div>
-          <div><dt>Climb and dive</dt><dd><span class="mouse"><kbd>↑</kbd> <kbd>↓</kbd> or drag</span><span class="touch">Drag up or down</span></dd></div>
-          <div><dt>Let the wind decide</dt><dd>Let go</dd></div>
+          <div><dt>Steer</dt><dd><span class="mouse"><kbd>←</kbd> <kbd>→</kbd> or drag</span><span class="touch"><span class="dragging">Drag</span><span class="tilting">Tilt</span> left or right</span></dd></div>
+          <div><dt>Climb and dive</dt><dd><span class="mouse"><kbd>↑</kbd> <kbd>↓</kbd> or drag</span><span class="touch"><span class="dragging">Drag</span><span class="tilting">Tilt</span> up or down</span></dd></div>
+          <div class="wide"><dt>Let the wind decide</dt><dd><span class="dragging">Let go</span><span class="tilting">Level off</span></dd></div>
           <div class="mouse"><dt>Pause and mute</dt><dd><kbd>P</kbd> <kbd>M</kbd></dd></div>
           <div class="mouse"><dt>Take a screenshot</dt><dd><kbd>C</kbd></dd></div>
         </dl>
       </main>
-      <nav class="buttons" aria-label="Game">
-        <button id="photo" type="button" aria-label="Take a screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v10.5H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+      <nav class="buttons settings" aria-label="Settings">
         <button id="mute" type="button" aria-pressed="false" aria-label="Mute">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/></svg>
         </button>
+        <button id="tilt" class="touch" type="button" aria-pressed="false" aria-label="Tilt to steer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g class="on"><rect x="8" y="5" width="8" height="14" rx="1.8" transform="rotate(24 12 12)"/><path d="M3 9.5a9.5 9.5 0 0 1 4-6M21 14.5a9.5 9.5 0 0 1-4 6"/></g><path class="off" d="M5.8 5h4.4A1.8 1.8 0 0 1 12 6.8v10.4A1.8 1.8 0 0 1 10.2 19H5.8A1.8 1.8 0 0 1 4 17.2V6.8A1.8 1.8 0 0 1 5.8 5zM16 9.7l4.6 4.6M20.6 9.7L16 14.3"/></svg>
+        </button>
+      </nav>
+      <nav class="buttons" aria-label="Game">
         <button id="pause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+        <button id="photo" type="button" aria-label="Take a screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v10.5H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
       </nav>
     </div>
     <script type="module" src="/src/main.ts"></script>

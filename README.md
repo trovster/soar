@@ -8,13 +8,15 @@ A relaxing bird-gliding game, built with three.js. Glide over endless fields of 
 
 Let go of the controls and the wind takes over: the bird turns downwind, settles at a comfortable height and flies itself for as long as you like to watch. Gusts roll across the grass, poppies and cornflowers grow in drifts, and a whole day passes in about 20 minutes, from golden hour through dusk to morning.
 
-| | Touch and mouse | Keyboard |
-| --- | --- | --- |
-| Steer | Press anywhere and drag left or right | ← / → or A / D |
-| Climb and dive | Drag up and down | ↑ / ↓ or W / S |
-| Let the wind decide | Let go | Let go |
-| Pause / mute | Buttons, top right | P or Escape / M |
-| Take a screenshot | Camera button, top right | C |
+| | Touch and mouse | Tilt | Keyboard |
+| --- | --- | --- | --- |
+| Steer | Press anywhere and drag left or right | Tip the right or left edge down | ← / → or A / D |
+| Climb and dive | Drag up and down | Tip the top edge up or down | ↑ / ↓ or W / S |
+| Let the wind decide | Let go | Hold it level | Let go |
+| Pause / take a screenshot | Buttons, top right | | P or Escape / C |
+| Mute | Button, top left | | M |
+
+Tilt is off each time you open the game, until you press its button next to the sound on a phone or tablet. However you're holding the device when you start or carry on counts as level, and dragging still works. It needs https, and iOS asks for permission first.
 
 Dive to gain speed, then climb to spend it. Hold a dive to skim the grass. You can't crash.
 

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
 import { modules } from './harness.mjs'
 
-const { server, result: [World, Flight] } = await modules(['sim/World', 'sim/Flight'])
+const { server, result: [World, Flight, Input] } = await modules(['sim/World', 'sim/Flight', 'game/Input'])
 after(() => server.close())
 const { HILLS, GUSTS, Wind, WIND_MIN, WIND_MAX, heightAt, slopeAt, phases, sum } = World
 const STEP = Flight.STEP, DEG = Math.PI / 180
@@ -120,4 +120,20 @@ test('holding still flies level instead of handing over to the wind', () => {
   const bird = fly({ seconds: 30, control: () => ({ steer: 0, lift: 0, held: true }) })
   assert.ok(Math.abs(bird.heading - 1) < 0.01)
   assert.ok(Math.abs(bird.bank) < 0.01)
+})
+
+test('tilt follows the hands, whichever way up the screen is', () => {
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} is not ${b}`), { attitude, tipped } = Input
+  // Upright: beta tips the top edge up, gamma tips the right edge down.
+  near(attitude(45, 0).pitch, 45); near(attitude(45, 0).roll, 0); near(attitude(0, 20).roll, 20)
+  // On its side either way, the same movements are read from the other axes.
+  for (const [angle, side] of [[90, -1], [270, 1]]) {
+    near(attitude(0, side * 45, angle).pitch, 45); near(attitude(0, side * 45, angle).roll, 0)
+    near(attitude(side * -20, 0, angle).roll, 20)
+  }
+  // Gamma jumps from -90 to 90 as a phone on its side passes upright. The pitch must not.
+  near(attitude(0, -89, 90).pitch, 89); near(attitude(180, 89, 90).pitch, 91)
+  // Held about level is nothing at all, so the wind can take over. Past full it stops, and it goes the short way round.
+  assert.equal(Math.abs(tipped(3)), 0); assert.equal(tipped(60), 1); assert.equal(tipped(-60), -1)
+  assert.ok(tipped(15) > 0.4 && tipped(15) < 0.6); assert.ok(tipped(350) < 0)
 })
