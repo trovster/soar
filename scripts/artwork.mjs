@@ -66,8 +66,8 @@ try {
   await waitForGame()
   const clip = await run(`(() => {
     game.renderer.setAnimationLoop(null)
-    document.querySelectorAll('canvas, .title > :not(.logo), .buttons').forEach(e => e.style.visibility = 'hidden')
-    for (const e of [document.documentElement, document.querySelector('.title')]) e.style.background = 'none'
+    document.querySelectorAll('canvas, .shade, .title > :not(.logo), .buttons').forEach(e => e.style.visibility = 'hidden')
+    document.documentElement.style.background = 'none'
     const r = document.querySelector('.logo').getBoundingClientRect(), pad = 30
     return { x: r.x - pad, y: r.y - pad, width: r.width + pad * 2, height: r.height + pad * 2, scale: 1 }
   })()`)
@@ -79,8 +79,7 @@ try {
   await waitForGame()
   await run(`(() => {
     game.renderer.setAnimationLoop(null)
-    document.querySelectorAll('#start, .hint, .buttons').forEach(e => e.style.display = 'none')
-    document.querySelector('.title').style.background = 'none'
+    document.querySelectorAll('.shade, #start, .hint, .buttons').forEach(e => e.style.display = 'none')
     const still = { steer: 0, lift: 0, held: false }
     while (game.wind.time < 1.2) { game.wind.step(1 / 60); game.flight.step(still, game.wind); game.draw(game.flight.pose(1), 1 / 60) }
   })()`)

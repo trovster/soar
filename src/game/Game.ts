@@ -97,6 +97,7 @@ export class Game {
     if (this.state === 'paused') return this.play()
     if (this.state !== 'flying') return
     this.show('paused')
+    this.root.classList.add('again') // From here on the title is the pause screen, even while it fades away.
     this.input.clear()
     this.sound?.setActive(false)
     void this.lock?.release()

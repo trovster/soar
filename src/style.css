@@ -26,16 +26,21 @@ body { overscroll-behavior: none; user-select: none; -webkit-user-select: none; 
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--cream); outline-offset: 6px; border-radius: 4px; }
 
+/* Darkens the sky behind the title and the pause screen. It only ever fades: the text is what moves. */
+.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 68%, rgb(47 58 72 / 0.5)); transition: opacity 0.9s; }
+.again .shade { background: rgb(41 50 78 / 0.62); transition: opacity 0.25s ease-out; }
+[data-state='flying'] .shade { opacity: 0; }
+
 /* The title floats over the sky. Presses pass through it, so "anywhere" really is anywhere. */
 .title {
   position: absolute; inset: 0; pointer-events: none; text-align: center;
   display: flex; flex-direction: column; align-items: center;
   padding: calc(clamp(20px, 13vh, 150px) + var(--top)) calc(20px + var(--right)) calc(clamp(18px, 5vh, 56px) + var(--bottom)) calc(20px + var(--left));
   text-shadow: 0 1px 3px rgb(47 58 92 / 0.35), 0 1px 16px rgb(47 58 92 / 0.55);
-  background: linear-gradient(transparent 68%, rgb(47 58 72 / 0.5));
   transition: opacity 0.9s, translate 1.4s cubic-bezier(0.3, 0, 0.2, 1), visibility 0s;
 }
-[data-state='flying'] .title { opacity: 0; translate: 0 -3vh; visibility: hidden; transition-delay: 0s, 0s, 1.4s; }
+.again .title { transition: opacity 0.4s ease-out, translate 0.6s ease-out, visibility 0s; }
+[data-state='flying'] .title { opacity: 0; translate: 0 -10px; visibility: hidden; transition-delay: 0s, 0s, 1.4s; }
 .logo { --size: clamp(72px, min(21vw, 30vh), 260px); margin: 0; display: flex; align-items: center; gap: 0.16em; font-size: var(--size); font-weight: 300; line-height: 0.8; letter-spacing: 0.16em; margin-right: -0.16em; }
 .logo span { translate: 0 0.075em; }
 .sun { width: 0.76em; height: 0.76em; margin-left: -0.16em; fill: var(--cream); filter: drop-shadow(0 1px 14px rgb(47 58 92 / 0.35)); overflow: visible; }
@@ -48,11 +53,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 [data-state='title'] #start { animation: breathe 4s ease-in-out infinite; }
 @keyframes breathe { 50% { opacity: 0.75; } }
 
-[data-state='paused'] {
+.again {
   .hint, .fly { display: none; }
   .resume { display: inline; }
   .controls { display: grid; }
-  .title { background: rgb(41 50 78 / 0.62); }
 }
 .controls { order: 1; margin: auto 0 0; gap: 10px; font-size: clamp(16px, 2.2vh, 20px); line-height: 1.3; }
 .controls div:not(.mouse) { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
@@ -77,4 +81,4 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0.2em 0.35em 0; border: 
 .stats { position: absolute; left: calc(12px + var(--left)); top: calc(12px + var(--top)); font: 12px/1.5 ui-monospace, monospace; white-space: pre; text-shadow: 0 1px 3px #000a; pointer-events: none; }
 
 @media (max-height: 460px) { .controls { gap: 3px; font-size: 14px; } }
-@media (prefers-reduced-motion: reduce) { #start { animation: none !important; } .title { transition: opacity 0.4s, visibility 0s; } [data-state='flying'] .title { translate: none; } }
+@media (prefers-reduced-motion: reduce) { #start { animation: none !important; } .title, .again .title { transition: opacity 0.4s, visibility 0s; } [data-state='flying'] .title { translate: none; transition-delay: 0s, 0.4s; } }
