@@ -14,6 +14,7 @@ Let go of the controls and the wind takes over: the bird turns downwind, settles
 | Climb and dive | Drag up and down | ↑ / ↓ or W / S |
 | Let the wind decide | Let go | Let go |
 | Pause / mute | Buttons, top right | P or Escape / M |
+| Take a screenshot | Camera button, top right | C |
 
 Dive to gain speed, then climb to spend it. Hold a dive to skim the grass. You can't crash.
 

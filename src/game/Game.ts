@@ -66,8 +66,8 @@ export class Game {
     this.scene.add(this.sky.root, this.field.root, this.bird.root)
     const { signal } = this.controller
     const button = (id: string, act: () => void) => document.getElementById(id)!.addEventListener('click', act, { signal })
-    button('start', () => this.play()); button('pause', () => this.pause()); button('mute', () => this.mute())
-    this.input = new Input(root.querySelector<HTMLElement>('#sky')!, { press: () => this.play(), pause: () => this.pause(), mute: () => this.mute() })
+    button('start', () => this.play()); button('pause', () => this.pause()); button('mute', () => this.mute()); button('photo', () => this.photo())
+    this.input = new Input(root.querySelector<HTMLElement>('#sky')!, { press: () => this.play(), pause: () => this.pause(), mute: () => this.mute(), photo: () => this.photo() })
     for (const type of ['pointermove', 'pointerdown', 'keydown'] as const) addEventListener(type, () => { this.quiet = 0 }, { signal, passive: true })
     // Losing focus is fine, so it can play on a second screen. Hiding the tab stops the picture by itself, and this stops the sound.
     document.addEventListener('visibilitychange', () => {
@@ -110,6 +110,12 @@ export class Game {
   private showMuted() {
     const b = document.getElementById('mute')!
     b.setAttribute('aria-pressed', String(this.muted))
+  }
+  /** Saves the view. The lettering and buttons aren't on the canvas, so they stay out of the picture. */
+  private photo() {
+    // Draw the same frame again, because the browser empties the canvas once it has been shown.
+    this.renderer.render(this.scene, this.camera)
+    this.renderer.domElement.toBlob(blob => { if (blob) void save(blob) })
   }
   /** Without this an iPad dims while the wind does the flying. */
   private stayAwake() {
@@ -200,6 +206,16 @@ export class Game {
     this.controller.abort(); this.renderer.setAnimationLoop(null)
     this.input.dispose(); this.sound?.dispose(); void this.lock?.release(); this.stats?.remove(); this.renderer.dispose()
   }
+}
+async function save(blob: Blob) {
+  const file = new File([blob], 'soar.png', { type: blob.type })
+  // On an iPhone or iPad only the share sheet can save to Photos.
+  if ('standalone' in navigator && navigator.maxTouchPoints > 1 && navigator.canShare?.({ files: [file] })) {
+    try { return await navigator.share({ files: [file] }) } catch (error) { if ((error as Error).name === 'AbortError') return }
+  }
+  const url = URL.createObjectURL(file)
+  Object.assign(document.createElement('a'), { href: url, download: file.name }).click()
+  setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
 const CRUISING = 15
 const AIM = new Vector3()

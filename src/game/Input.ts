@@ -14,7 +14,7 @@ export class Input implements Steering {
   private drag?: { id: number; x: number; y: number; dx: number; dy: number }
   private controller = new AbortController()
 
-  constructor(surface: HTMLElement, act: { press(): void; pause(): void; mute(): void }) {
+  constructor(surface: HTMLElement, act: { press(): void; pause(): void; mute(): void; photo(): void }) {
     const options = { signal: this.controller.signal }
     addEventListener('keydown', e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
@@ -22,6 +22,7 @@ export class Input implements Steering {
       else if (e.repeat) return
       else if (e.code === 'KeyP' || e.code === 'Escape') act.pause()
       else if (e.code === 'KeyM') act.mute()
+      else if (e.code === 'KeyC') act.photo()
       // Space and Enter already press whichever button has the focus.
       else if ((e.code === 'Space' || e.code === 'Enter') && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); act.press() }
     }, options)

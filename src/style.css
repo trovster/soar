@@ -72,9 +72,9 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0.2em 0.35em 0; border: 
 .buttons button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; }
 .buttons button:hover { background: rgb(47 58 92 / 0.25); }
 .buttons svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 5px rgb(47 58 92 / 0.6)); }
-.quiet .buttons:not(:focus-within) { opacity: 0; pointer-events: none; }
+.quiet .buttons:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
 .quiet #sky { cursor: none; }
-[data-state='title'] #pause, [data-state='paused'] #pause, [data-state='failed'] .buttons { display: none; }
+[data-state='title'] :is(#photo, #pause), [data-state='paused'] #pause, [data-state='failed'] .buttons { display: none; }
 .off, [aria-pressed='true'] .on { display: none; }
 [aria-pressed='true'] .off { display: inline; }
 
