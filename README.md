@@ -4,6 +4,10 @@
 
 > **Let the wind decide.**
 
+[![Play Soar](play-the-game.svg)](https://soar.games.trovster.com)
+<br>
+[Find out more](https://games.trovster.com/soar/)
+
 A relaxing bird-gliding game, built with three.js. Glide over endless fields of grass, with mountains far away. There's no goal, no score and no way to fail.
 
 Let go of the controls and the wind takes over: the bird turns downwind, settles at a comfortable height and flies itself for as long as you like to watch. Gusts roll across the grass, poppies and cornflowers grow in drifts, and a whole day passes in about 20 minutes, from golden hour through dusk to morning.
